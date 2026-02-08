@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>You’re My Valentine</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --pink:#f6c1d1;
+      --rose:#f3a6bc;
+      --cream:#fff7fb;
+      --ink:#6b4a55;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Playfair Display', serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 600px at 50% -10%, #ffeaf1, #fff);
+    }
+
+    header{
+      padding:28px 16px 18px;
+      text-align:center;
+    }
+    .title{
+      font-family:'Great Vibes', cursive;
+      font-size:clamp(36px,6vw,64px);
+      color:#c77a92;
+      margin:0;
+    }
+    .subtitle{
+      font-size:14px;
+      opacity:.8;
+      margin-top:6px;
+    }
+
+    nav{
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      margin:14px 0 24px;
+    }
+    nav a{
+      text-decoration:none;
+      padding:8px 14px;
+      border-radius:999px;
+      background:#fff;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+      color:#b5657d;
+      font-style:italic;
+    }
+
+    section{
+      max-width:980px;
+      margin:0 auto 56px;
+      padding:0 16px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#fff, #fff7fb);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:0 18px 40px rgba(0,0,0,.08);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Wings surat */
+    .wings{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.35;
+    }
+    .wings svg{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:46%;
+    }
+    .wings .left{ left:-10%; }
+    .wings .right{ right:-10%; transform:translateY(-50%) scaleX(-1); }
+
+    .letter{
+      font-size:clamp(15px,2.8vw,18px);
+      line-height:1.8;
+      position:relative;
+      z-index:1;
+    }
+
+    /* Photobooth */
+    .booth{
+      display:grid;
+      gap:14px;
+      justify-items:center;
+    }
+    .stage{
+      width:min(92vw,420px);
+      aspect-ratio:1/1;
+      background:#000;
+      border-radius:22px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 18px 40px rgba(0,0,0,.2);
+    }
+
+    video, canvas{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    canvas{ display:none; }
+
+    /* Canva Frame */
+    .canva-frame{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      pointer-events:none;
+      z-index:2;
+    }
+
+    .countdown{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:64px;
+      color:#fff;
+      text-shadow:0 10px 30px rgba(0,0,0,.5);
+      background:rgba(0,0,0,.25);
+      opacity:0;
+      pointer-events:none;
+      z-index:3;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    button{
+      border:none;
+      border-radius:999px;
+      padding:10px 16px;
+      background:#fff;
+      box-shadow:0 10px 22px rgba(0,0,0,.12);
+      cursor:pointer;
+      font-family:'Playfair Display', serif;
+    }
+
+    footer{
+      text-align:center;
+      font-size:12px;
+      opacity:.6;
+      padding-bottom:24px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 class="title">You’re my Valentine!</h1>
+  <div class="subtitle">softcore angel edition</div>
+  <nav>
+    <a href="#surat">Surat</a>
+    <a href="#photo">Photo</a>
+  </nav>
+</header>
+
+<section id="surat">
+  <div class="card">
+    <div class="wings">
+      <svg class="left" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg">
+        <path d="M260 20C160 60 80 160 40 300c-20 70-20 170 40 260 40-40 80-120 90-200 10-90-20-200 90-340z" fill="#f3a6bc"/>
+      </svg>
+      <svg class="right" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg">
+        <path d="M260 20C160 60 80 160 40 300c-20 70-20 170 40 260 40-40 80-120 90-200 10-90-20-200 90-340z" fill="#f3a6bc"/>
+      </svg>
+    </div>
+
+    <div class="letter">
+      <p>hai dear angel 🤍</p>
+      <p>Happy Valentine 💕</p>
+      <p>
+        Makasih udah jadi safe place aku buat cerita,<br>
+        dengerin hal random,<br>
+        dan stay walaupun aku ribet.
+        - Hana
+      </p>
+      <p>
+        Semoga kita selalu saling jaga,<br>
+        ketawa bareng ✨
+      </p>
+      <p><em>with love,<br>your forever bestie</em></p>
+    </div>
+  </div>
+</section>
+
+<section id="photo">
+  <div class="card">
+    <div class="booth">
+      <div class="stage">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas"></canvas>
+
+        <!-- FRAME CANVA -->
+        <img src="assets/frame.png" class="canva-frame" alt="frame"/>
+
+        <div id="countdown" class="countdown">3</div>
+      </div>
+
+      <div class="controls">
+        <button id="snap">Take Photo</button>
+        <button id="download" disabled>Download</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>made with love & friendship</footer>
+
+<script>
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('canvas');
+  const snap = document.getElementById('snap');
+  const dl = document.getElementById('download');
+  const cd = document.getElementById('countdown');
+
+  navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user' }, audio:false })
+    .then(s => video.srcObject = s)
+    .catch(()=> alert('Kamera tidak bisa diakses'));
+
+  function countdown(){
+    return new Promise(r=>{
+      let n=3;
+      cd.textContent=n;
+      cd.style.opacity=1;
+      const t=setInterval(()=>{
+        n--;
+        if(n===0){
+          cd.textContent='📸';
+          clearInterval(t);
+          setTimeout(()=>{
+            cd.style.opacity=0;
+            r();
+          },300);
+        }else cd.textContent=n;
+      },700);
+    });
+  }
+
+  snap.onclick = async ()=>{
+    await countdown();
+
+    const size = canvas.width = canvas.height = 1080;
+    const ctx = canvas.getContext('2d');
+
+    // hasil TIDAK mirror
+    ctx.save();
+    ctx.translate(size,0);
+    ctx.scale(-1,1);
+    ctx.drawImage(video,0,0,size,size);
+    ctx.restore();
+
+    // frame canva ke hasil foto
+    const frame = new Image();
+    frame.src = 'assets/frame.png';
+    frame.onload = ()=>{
+      ctx.drawImage(frame,0,0,size,size);
+      canvas.style.display='block';
+      dl.disabled=false;
+    };
+  };
+
+  dl.onclick=()=>{
+    const a=document.createElement('a');
+    a.download='valentine.png';
+    a.href=canvas.toDataURL('image/png');
+    a.click();
+  };
+</script>
+
+</body>
+</html>
